@@ -6,15 +6,11 @@ alias acd='cd ~/code/academia-app/'
 alias reload='source ~/.bashrc'
 
 # For running the Rails app
-alias server='RUBY_DEBUG_OPEN=true ./dev -w hmr ssr renderer'
-alias pserver='REAL_S3=true REAL_COSMIC=true TEST_PUBLISHING=true server' # run server w/ publishing-specific flags
-alias dbserver='REAL_S3=true REAL_COSMIC=true PRODUCTION_PHOTOS=1 RUBY_DEBUG_OPEN=true ./dev -d -w hmr ssr renderer' # run server using dblab clone of prod data
-alias webpack='./dev -s -i hmr ssr renderer'
-alias sidekiq='RUBY_DEBUG_OPEN=true ./dev -w hmr ssr renderer puma' # runs background jobs
-alias dbsidekiq='RUBY_DEBUG_OPEN=true ./dev -d -w hmr ssr renderer puma'						
+alias server='RUBY_DEBUG_OPEN=true ./dev'
+alias dbserver='REAL_S3=true REAL_COSMIC=true PRODUCTION_PHOTOS=1 server -d' # run server using dblab clone of prod data					
 alias emails='mailcatcher --ip 0.0.0.0 --foreground' # captures emails
-alias console='rails c'
-alias dbconsole='RUBY_DEBUG_OPEN=true DBLAB=1 console'
+alias console='RUBY_DEBUG_OPEN=true rails c'
+alias dbconsole='DBLAB=1 console'
 alias rs='RUBY_DEBUG_OPEN=true bundle exec rspec' # runs the test suite
 alias rails='bundle exec rails'
 alias dbinit='script/dblab -a'		# create a clone of the prod db
