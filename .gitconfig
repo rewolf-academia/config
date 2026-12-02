@@ -5,5 +5,3 @@
 	path = .gitconfig.local
 [blame]
 	ignoreRevsFile = :(optional).git-blame-ignore-revs
-[url "https://github.com/"]
-	insteadOf = git@github.com:
