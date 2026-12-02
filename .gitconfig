@@ -1,10 +1,9 @@
 [user]
 	email = remy@academia.edu
 	name = Remington
-
 [include]
 	path = .gitconfig.local
 [blame]
-	ignoreRevsFile = .git-blame-ignore-revs
+	ignoreRevsFile = :(optional).git-blame-ignore-revs
 [url "https://github.com/"]
 	insteadOf = git@github.com:

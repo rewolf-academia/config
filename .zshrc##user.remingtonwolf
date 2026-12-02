@@ -14,7 +14,6 @@ if [ -d "/opt/homebrew/opt/ruby/bin" ]; then
 fi
 
 alias reload="source ~/.zshrc"
-alias vssh="ssh devdemia.com"
 
 alias prodcon="cd $ACADEMIA_SHELL && aws-vault exec academia -- bin/eks-academia-app-shell production"
 alias qacon="cd $ACADEMIA_SHELL && aws-vault exec academia -- bin/eks-academia-app-shell qa"
@@ -28,6 +27,26 @@ export NVM_DIR="$HOME/.nvm"
 # Created by `pipx` on 2025-11-19 18:13:01
 export PATH="$PATH:/Users/remingtonwolf/.local/bin"
 alias python="python3"
+
+# usage:
+# nonoclaude                            -> run with default args
+# nonoclaude --resume                   -> pass --resume to claude
+# nonoclaude --allow-net --             -> pass --allow-net to nono
+# nonoclaude --allow-net -- --resume    -> pass --allow-net to nono and --resume to claude
+nonoclaude() {
+  local -a nono_args claude_args
+  local i=${argv[(i)--]}   # index of the first "--", or $#+1 if there isn't one
+
+  if (( i <= $# )); then
+    nono_args=("${(@)argv[1,i-1]}")
+    claude_args=("${(@)argv[i+1,-1]}")
+  else
+    claude_args=("$@")
+  fi
+
+  nono run --profile claude-git-readonly --allow-cwd "${nono_args[@]}" \
+    -- claude --settings '{"sandbox": {"enabled": false}}' "${claude_args[@]}"
+}
 
 # Source academia-shell
 emulate -R zsh -c 'autoload -Uz is-at-least'
