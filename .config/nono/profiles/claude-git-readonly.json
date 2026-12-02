@@ -1,0 +1,73 @@
+{
+  "extends": "nolabs-ai/claude",
+  "meta": {
+    "name": "claude-git-readonly",
+    "description": "Claude Code with read-write access to the working directory and read-only git"
+  },
+  "workdir": {
+    "access": "readwrite"
+  },
+  "filesystem": {
+    "deny": ["$WORKDIR/.git"]
+  },
+  "command_policies": {
+    "commands": {
+      "git": {
+        "from": {
+          "session": {
+            "sandbox": {
+              "fs_read": [
+                "/opt/homebrew",
+                "@git:toplevel",
+                "@git:common-dir",
+                "@git:hooks-path",
+                "@git:worktree"
+              ],
+              "fs_read_file": [
+                "@git:config-files",
+                "$HOME/.config/git/ignore"
+              ]
+            },
+            "invocation_policy": {
+              "default": "deny",
+              "allow": [
+                { "argv": { "prefix": ["status"] } },
+                { "argv": { "prefix": ["diff"] } },
+                { "argv": { "prefix": ["log"] } },
+                { "argv": { "prefix": ["show"] } },
+                { "argv": { "prefix": ["blame"] } },
+                { "argv": { "prefix": ["grep"] } },
+                { "argv": { "prefix": ["rev-parse"] } },
+                { "argv": { "prefix": ["rev-list"] } },
+                { "argv": { "prefix": ["merge-base"] } },
+                { "argv": { "prefix": ["describe"] } },
+                { "argv": { "prefix": ["shortlog"] } },
+                { "argv": { "prefix": ["ls-files"] } },
+                { "argv": { "prefix": ["ls-tree"] } },
+                { "argv": { "prefix": ["cat-file"] } },
+                { "argv": { "prefix": ["show-ref"] } },
+                { "argv": { "prefix": ["for-each-ref"] } },
+
+                { "argv": { "exact":  ["branch"] } },
+                { "argv": { "prefix": ["branch", "--list"] } },
+                { "argv": { "prefix": ["branch", "-a"] } },
+                { "argv": { "prefix": ["branch", "-r"] } },
+                { "argv": { "prefix": ["branch", "-v"] } },
+                { "argv": { "prefix": ["branch", "-vv"] } },
+                { "argv": { "exact":  ["branch", "--show-current"] } },
+
+                { "argv": { "exact":  ["tag"] } },
+                { "argv": { "prefix": ["tag", "-l"] } },
+                { "argv": { "prefix": ["tag", "--list"] } },
+
+                { "argv": { "prefix": ["remote", "-v"] } },
+                { "argv": { "prefix": ["stash", "list"] } },
+                { "argv": { "prefix": ["worktree", "list"] } } 
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
