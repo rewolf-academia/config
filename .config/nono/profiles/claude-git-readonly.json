@@ -5,10 +5,23 @@
     "description": "Claude Code with read-write access to the working directory and read-only git"
   },
   "workdir": {
-    "access": "readwrite"
+    "access": "read"
   },
   "filesystem": {
-    "deny": ["$WORKDIR/.git"]
+    "deny": ["$WORKDIR/.git"],
+    "allow": ["$WORKDIR"],
+    "read": [
+      "$HOME/academia/academia-zoo",
+      "$HOME/academia/pit-iac",
+      "$HOME/academia/tf-components"
+    ]
+  },
+  "network": {
+      "network_profile": "minimal",
+      "allow_domain": [
+        "api.anthropic.com",
+        "ai-1.taila574c.ts.net"
+      ]
   },
   "command_policies": {
     "commands": {
