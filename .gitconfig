@@ -1,6 +1,6 @@
 [user]
+	name = Remington Wolf
 	email = remy@academia.edu
-	name = Remington
 [include]
 	path = .gitconfig.local
 [blame]

@@ -116,17 +116,12 @@ if ! shopt -oq posix; then
   fi
 fi
 export RBENV_ROOT=$HOME/code/rbenv
-export PATH=$RBENV_ROOT/bin:$PATH
+export PATH="$RBENV_ROOT/bin:$RBENV_ROOT/shims:$PATH"
 eval "$(rbenv init -)"
-source /etc/bash_completion.d/git-prompt
-source $HOME/.nvm_profile
 export RACK_ENV=development
 export USE_MAILCATCHER=true
-export ACADEMIA_LDAP_USERNAME='remy'
 export ACADEMIA_APP=$HOME/code/academia-app
-export ACADEMIA_ZOO=$HOME/code/academia-zoo
-export ACADEMIA_CONFIG=$HOME/code/config
-export SSH_AUTH_SOCK=$(ls -t /tmp/ssh-**/* | head -1)
-
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-export ACADEMIA_EC2_KEYS=/home/ubuntu/code/academia_ec2_keys/academia
+export ACADEMIA_LDAP_USERNAME='remy'
+export YOLO_GITHUB_ORIGIN_REPO='academia-edu/yolo-academia-app'
+source $HOME/.nvm_profile
+export NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
